@@ -2,7 +2,7 @@ import os
 import sys
 import argparse
 import logging
-from dotenv import load_dotenv
+from dotenv import find_dotenv, load_dotenv
 from .core import DropboxSync, get_current_branch, get_git_changes
 
 def setup_logging(verbose: bool):
@@ -28,7 +28,7 @@ def main():
 
     args = parser.parse_args()
     setup_logging(args.verbose)
-    load_dotenv()
+    load_dotenv(find_dotenv(usecwd=True))
 
     if not args.command:
         parser.print_help()
